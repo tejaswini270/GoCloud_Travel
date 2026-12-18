@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoCloud Travel | Explore More</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="/">go<span>cloud</span> travel</a>
+  <nav class="navlinks"><a href="#destinations">Destinations</a><a href="#packages">Packages</a><a href="#why">Why GoCloud</a></nav>
+  <div class="navright">
+    <button class="login" onclick="openAuth('login')">Log in</button>
+    <button class="btn" onclick="openAuth('signup')">Create account</button>
+    <button class="mobile" aria-label="Log in" onclick="openAuth('login')">☰</button>
+  </div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="hero-box"><div>
+    <div class="kicker">Your next chapter starts here</div>
+    <h1>Go beyond.<br>Discover more.</h1>
+    <p>Find inspiring destinations, compare handpicked travel packages and plan your next escape with GoCloud Travel.</p>
+    <a href="#destinations" class="btn">Explore destinations&nbsp; ↗</a>
+  </div></div>
+  <div class="search-card"><form id="searchForm" class="search-grid">
+    <div class="field"><label for="destination">WHERE TO?</label><select id="destination"><option value="">Choose destination</option><option>Goa</option><option>Manali</option><option>Jaipur</option><option>Kerala</option><option>Hyderabad</option><option>Tirupati</option></select></div>
+    <div class="field"><label for="depart">CHECK IN</label><input id="depart" type="date" required></div>
+    <div class="field"><label for="return">CHECK OUT</label><input id="return" type="date" required></div>
+    <div class="field"><label for="guests">TRAVELLERS</label><select id="guests"><option>1 traveller</option><option selected>2 travellers</option><option>3 travellers</option><option>4 travellers</option><option>5+ travellers</option></select></div>
+    <button class="btn" type="submit">Search trips</button>
+  </form></div>
+</div></section>
+
+<section id="destinations"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Explore the world</div><h2>Popular destinations</h2></div><p>From sun-soaked beaches to mountain hideaways, find a place that feels like your kind of escape.</p></div>
+  <div class="destinations">
+    <div class="destination" onclick="chooseDestination('Goa')"><img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=85" alt="Goa beach"><div class="dest-text"><strong>Goa</strong><small>Beaches & sunsets</small></div></div>
+    <div class="destination" onclick="chooseDestination('Manali')"><img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=85" alt="Manali mountains"><div class="dest-text"><strong>Manali</strong><small>Mountain escapes</small></div></div>
+    <div class="destination" onclick="chooseDestination('Jaipur')"><img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=800&q=85" alt="Jaipur palace"><div class="dest-text"><strong>Jaipur</strong><small>Culture & heritage</small></div></div>
+    <div class="destination" onclick="chooseDestination('Kerala')"><img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=85" alt="Kerala backwaters"><div class="dest-text"><strong>Kerala</strong><small>Backwaters & nature</small></div></div>
+  </div>
+</div></section>
+
+<section id="packages" class="packages"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Handpicked for you</div><h2>Featured travel packages</h2></div><p>Example itineraries with indicative prices. Confirm availability and final pricing before payment.</p></div>
+  <div class="trips" id="tripList">
+    <article class="trip" data-place="Goa"><img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=85" alt="Goa coastline"><div class="trip-body"><div class="trip-meta"><span>3 days · 2 nights</span><span>★ 4.8</span></div><h3>Goa Beach Getaway</h3><div class="sub">Beach time, local food and sunset cruise.</div><div class="trip-bottom"><span class="price">₹8,499 <small>/ person</small></span><button class="btn" onclick="bookTrip('Goa Beach Getaway','Goa',8499)">Book now</button></div></div></article>
+    <article class="trip" data-place="Manali"><img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=85" alt="Manali mountain valley"><div class="trip-body"><div class="trip-meta"><span>5 days · 4 nights</span><span>★ 4.9</span></div><h3>Manali Mountain Escape</h3><div class="sub">Mountain views, scenic drives and cosy stays.</div><div class="trip-bottom"><span class="price">₹14,999 <small>/ person</small></span><button class="btn" onclick="bookTrip('Manali Mountain Escape','Manali',14999)">Book now</button></div></div></article>
+    <article class="trip" data-place="Kerala"><img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=85" alt="Kerala green backwaters"><div class="trip-body"><div class="trip-meta"><span>4 days · 3 nights</span><span>★ 4.7</span></div><h3>Kerala Nature Retreat</h3><div class="sub">Lush landscapes, backwaters and relaxed stays.</div><div class="trip-bottom"><span class="price">₹11,499 <small>/ person</small></span><button class="btn" onclick="bookTrip('Kerala Nature Retreat','Kerala',11499)">Book now</button></div></div></article>
+  </div><p class="msg" id="searchMessage"></p>
+</div></section>
+
+<section class="why" id="why"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Travel with confidence</div><h2>Why book with GoCloud?</h2></div><p>A clear, convenient experience from browsing to booking request.</p></div>
+  <div class="benefits">
+    <div class="benefit"><div class="ico">✦</div><h3>Curated experiences</h3><p>Discover thoughtfully presented destinations and sample itineraries for different travel styles.</p></div>
+    <div class="benefit"><div class="ico">☁</div><h3>Cloud-ready platform</h3><p>Designed to connect with secure cloud services for accounts, booking requests and trip data.</p></div>
+    <div class="benefit"><div class="ico">♡</div><h3>Plan your way</h3><p>Choose your destination, dates and traveller count, then send a trip enquiry.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap footer-row"><div><a class="logo footer-logo" href="/">go<span>cloud</span> travel</a><p>Discover more. Travel better.</p></div><div><p>© 2026 GoCloud Travel · Student project demo</p><p>Package details and prices are illustrative, not live offers.</p></div></div></footer>
+
+<div class="modal-bg" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" onclick="if(event.target===this)closeModal('authModal')"><div class="modal">
+  <div class="modal-head"><div class="logo">go<span>cloud</span></div><button class="close" onclick="closeModal('authModal')" aria-label="Close">×</button></div>
+  <h2 id="authTitle">Welcome back</h2><p id="authIntro">Log in to view and manage your trip enquiries.</p>
+  <form class="modal-form" id="authForm">
+    <div class="field" id="nameWrap" style="display:none"><label for="authName">Full name</label><input id="authName" autocomplete="name" placeholder="Your name"></div>
+    <div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></div>
+    <button class="btn" id="authSubmit" type="submit">Log in</button><div class="msg" id="authMessage" role="status"></div>
+  </form>
+  <div class="switch" id="authSwitch">New to GoCloud? <button type="button" onclick="setAuthMode('signup')">Create an account</button></div>
+  <div class="notice">Use a unique demo password. This student project stores password hashes in a local SQLite database; configure HTTPS and a production identity provider before public deployment.</div>
+</div></div>
+
+<div class="modal-bg" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle" onclick="if(event.target===this)closeModal('bookModal')"><div class="modal">
+  <div class="modal-head"><div class="logo">Trip enquiry</div><button class="close" onclick="closeModal('bookModal')" aria-label="Close">×</button></div>
+  <h2 id="bookTitle">Plan your getaway</h2><p>Submit an enquiry for this sample package. Your trip is not confirmed until the provider confirms it.</p>
+  <div class="booking-summary" id="bookingSummary"></div>
+  <form class="modal-form" id="bookForm">
+    <input type="hidden" id="tripName"><input type="hidden" id="tripPlace"><input type="hidden" id="tripPrice">
+    <div class="field"><label for="bookName">Full name *</label><input id="bookName" required placeholder="Your name"></div>
+    <div class="field"><label for="bookEmail">Email *</label><input id="bookEmail" type="email" required placeholder="you@example.com"></div>
+    <div class="field"><label for="bookPhone">Phone *</label><input id="bookPhone" type="tel" required placeholder="+91"></div>
+    <div class="field"><label for="bookPeople">Travellers *</label><select id="bookPeople"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+    <div class="field"><label for="bookStart">Travel start date *</label><input id="bookStart" type="date" required></div>
+    <div class="field"><label for="bookEnd">Travel end date *</label><input id="bookEnd" type="date" required></div>
+    <button class="btn" type="submit" id="bookSubmit">Send trip enquiry</button><div class="msg" id="bookMessage" role="status"></div>
+  </form>
+</div></div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body></html>
